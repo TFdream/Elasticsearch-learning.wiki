@@ -140,5 +140,95 @@ POST _reindex
 }
 ```
 
+## 搜索案例
+### 1.搜索满足条件的标签
+```
+{
+    "query": {
+        "bool": {
+            "must": [
+                {
+                    "match": {
+                        "user_id": 11
+                    }
+                }, 
+                {
+                    "match": {
+                        "real_name": "张三"
+                    }
+                }, 
+                {
+                    "match": {
+                        "mobile": "18611506666"
+                    }
+                }, 
+                {
+                    "nested": {
+                        "path": "tags", 
+                        "query": {
+                            "bool": {
+                                "must": [
+                                    {
+                                        "match": {
+                                            "tags.tag_id": 8
+                                        }
+                                    }, 
+                                    {
+                                        "match": {
+                                            "tags.tag_name": "婚姻状况"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }, 
+                {
+                    "range": {
+                        "update_time": {
+                            "gte": "2019-09-03T00:00:00", 
+                            "lte": "2019-09-30T23:59:59", 
+                            "format": "yyyy-MM-dd'T'HH:mm:ss"
+                        }
+                    }
+                }
+            ]
+        }
+    }, 
+    "sort": [
+        {
+            "update_time": {
+                "order": "desc"
+            }
+        }
+    ], 
+    "size": 20, 
+    "from": 0
+}
+```
+
+### 2.同一个字段，多个值搜索
+```
+{"query": {
+            "bool":
+                {
+                "must": [
+                            {"bool": {"should":[{"match_phrase": {"pdf_title":"年度报告"}},{"match_phrase":{"pdf_title":"季度报告"}}]}},
+                            {"range": {"announce_date": {"gte": "2017-01-01","lte": "2018-12-31"}}},
+                            {"terms": {"html_status": ["201", "300", "301", "302"]}},
+                            {"terms": {"trade_code.keyword": ["600548","000548"]}}],
+               "must_not": [{"wildcard": {"origin_title.keyword": '*摘要'}},{"wildcard": {"origin_title.keyword": '*年度报告书'}}],
+               }},
+        "sort": [{"announce_date": "asc"}]
+        }
+```
+
+查找值包含某些文本的情况：
+* 完全匹配情况下，对同一个字段的多个值搜索，使用terms查询,举例：
+{"terms": {"html_status": ["201", "300", "301", "302"]}}
+* 如果不完全匹配，则在must里添加bool查询，再在bool里添加should查询,举例：
+{"bool": {"should":[{"match_phrase": {"pdf_title":"年度报告"}},{"match_phrase":{"pdf_title":"季度报告"}}]}}
+
 ## 相关链接
 * [Document APIs](https://www.elastic.co/guide/en/elasticsearch/reference/6.2/docs.html)
+* [用match_phrase解决match和term查询不能精确匹配的问题](https://blog.csdn.net/camelcanoe/article/details/79544155)
