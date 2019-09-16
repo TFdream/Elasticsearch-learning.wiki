@@ -126,3 +126,19 @@ POST test/_doc/1/_update
 ```
 DELETE /twitter/_doc/1
 ```
+
+### 4.
+```
+POST _reindex
+{
+  "source": {
+    "index": "twitter"
+  },
+  "dest": {
+    "index": "new_twitter"
+  }
+}
+```
+
+## 相关链接
+* [Document APIs](https://www.elastic.co/guide/en/elasticsearch/reference/6.2/docs.html)
