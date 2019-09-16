@@ -150,6 +150,16 @@ POST _reindex
 }
 ```
 
+## 分词
+### 分词
+```
+POST /_analyze
+{
+"analyzer":"standard",
+"text":["iPhone 11 PRO"]
+}
+```
+
 ## 搜索案例
 ### 1.搜索满足条件的标签
 ```
