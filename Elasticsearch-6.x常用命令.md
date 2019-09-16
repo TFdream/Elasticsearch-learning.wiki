@@ -80,9 +80,14 @@ PUT http: //10.10.30.195:9200/users
 GET http://10.10.30.195:9200/users
 ```
 
-### 查看Mapping
+### 查看Mappings
 ```
 GET http://10.10.30.195:9200/users/_mapping
+```
+
+### 查看Settings
+```
+GET http://10.10.30.195:9200/users/_settings
 ```
 
 ## 2.文档
