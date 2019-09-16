@@ -121,3 +121,8 @@ POST test/_doc/1/_update
     }
 }
 ```
+
+### 3.Delete
+```
+DELETE /twitter/_doc/1
+```
